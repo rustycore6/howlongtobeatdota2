@@ -1,0 +1,192 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Camino a Inmortal · Dota 2</title>
+  <meta name="description" content="Calculadora minimalista para saber cuánto MMR te falta para llegar a Inmortal o alcanzar a un amigo en Dota 2." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <div class="card">
+      <div class="card-topline" aria-hidden="true"></div>
+      <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Dota 2</span><span class="eyebrow-line"></span></p>
+      <h1>¿CUÁNTO FALTA PARA <span class="accent">INMORTAL</span>?</h1>
+      <p class="lead">Calcula el MMR que te falta para tu meta —o para alcanzar a ese amigo.</p>
+
+      <div class="fields">
+        <label class="field">
+          <span class="label">Tu MMR actual</span>
+          <input id="current" type="number" min="0" max="20000" step="1" inputmode="numeric" placeholder="Ej. 4200" autocomplete="off" />
+        </label>
+
+        <div class="field">
+          <span class="label">O elige tu medalla <span class="label-optional">(si no recuerdas tu MMR)</span></span>
+          <div class="rank-picker" id="rank-picker" aria-label="Selecciona tu medalla">
+            <button type="button" class="rank-btn" data-rank="1" data-name="Heraldo" aria-pressed="false" title="Heraldo">
+              <img src="medals/SeasonalRank1-1.png" alt="" />
+              <span>Heraldo</span>
+            </button>
+            <button type="button" class="rank-btn" data-rank="2" data-name="Guardián" aria-pressed="false" title="Guardián">
+              <img src="medals/SeasonalRank2-1.png" alt="" />
+              <span>Guardián</span>
+            </button>
+            <button type="button" class="rank-btn" data-rank="3" data-name="Cruzado" aria-pressed="false" title="Cruzado">
+              <img src="medals/SeasonalRank3-1.png" alt="" />
+              <span>Cruzado</span>
+            </button>
+            <button type="button" class="rank-btn" data-rank="4" data-name="Arconte" aria-pressed="false" title="Arconte">
+              <img src="medals/SeasonalRank4-1.png" alt="" />
+              <span>Arconte</span>
+            </button>
+            <button type="button" class="rank-btn" data-rank="5" data-name="Leyenda" aria-pressed="false" title="Leyenda">
+              <img src="medals/SeasonalRank5-1.png" alt="" />
+              <span>Leyenda</span>
+            </button>
+            <button type="button" class="rank-btn" data-rank="6" data-name="Ancestral" aria-pressed="false" title="Ancestral">
+              <img src="medals/SeasonalRank6-1.png" alt="" />
+              <span>Ancestral</span>
+            </button>
+            <button type="button" class="rank-btn" data-rank="7" data-name="Divino" aria-pressed="false" title="Divino">
+              <img src="medals/SeasonalRank7-1.png" alt="" />
+              <span>Divino</span>
+            </button>
+            <button type="button" class="rank-btn" data-rank="8" data-name="Inmortal" aria-pressed="false" title="Inmortal">
+              <img src="medals/SeasonalRankTop1.png" alt="" />
+              <span>Inmortal</span>
+            </button>
+          </div>
+          <div class="star-picker" id="star-picker">
+            <span class="star-picker-label">Estrellas</span>
+            <div class="star-buttons" id="star-buttons">
+              <button type="button" class="star-btn" data-star="1" aria-pressed="false">1</button>
+              <button type="button" class="star-btn" data-star="2" aria-pressed="false">2</button>
+              <button type="button" class="star-btn" data-star="3" aria-pressed="false">3</button>
+              <button type="button" class="star-btn" data-star="4" aria-pressed="false">4</button>
+              <button type="button" class="star-btn" data-star="5" aria-pressed="false">5</button>
+            </div>
+            <span class="star-picker-note" id="star-picker-note">Elige una medalla</span>
+          </div>
+          <span class="hint">Esto rellena tu MMR con el valor base de referencia de esa medalla.</span>
+        </div>
+
+        <label class="field">
+          <span class="label">MMR objetivo</span>
+          <input id="target" type="number" min="1" max="20000" step="1" inputmode="numeric" value="5620" />
+          <span class="hint">Usa el umbral de Inmortal o el MMR de un amigo.</span>
+        </label>
+
+        <div class="presets" aria-label="Objetivos de referencia">
+          <span class="presets-label">Referencia:</span>
+          <button type="button" class="preset preset-medal" data-target="3850">
+            <img class="preset-icon" src="medals/SeasonalRank6-1.png" alt="" aria-hidden="true" />
+            <span>Ancestral</span>
+          </button>
+          <button type="button" class="preset preset-medal" data-target="4620">
+            <img class="preset-icon" src="medals/SeasonalRank7-1.png" alt="" aria-hidden="true" />
+            <span>Divino</span>
+          </button>
+          <button type="button" class="preset preset-medal" data-target="5620">
+            <img class="preset-icon" src="medals/SeasonalRankTop1.png" alt="" aria-hidden="true" />
+            <span>Inmortal</span>
+          </button>
+          <button type="button" class="preset" data-target="6000">6000</button>
+          <button type="button" class="preset" data-target="6600">6600</button>
+          <button type="button" class="preset" data-target="7000">7000</button>
+        </div>
+
+        <div class="field-group">
+          <div class="field field-winrate">
+            <div class="label-row">
+              <label class="label" for="winrate">Tu % de victorias estimado <span class="label-optional">(opcional)</span></label>
+              <button type="button" class="help-btn" id="winrate-help-btn" aria-expanded="false" aria-controls="winrate-help">noentiendoo 🥴</button>
+            </div>
+            <div class="input-with-suffix">
+              <input id="winrate" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Ej. 52" autocomplete="off" />
+              <span class="input-suffix">%</span>
+            </div>
+            <span class="hint">Para estimar cuántas partidas necesitarías a ese ritmo.</span>
+
+            <div class="help-panel" id="winrate-help" hidden>
+              <p class="help-title">¿Por qué cambia tanto cerca del 50%?</p>
+              <p class="help-text">Porque la relación es una <strong>curva hiperbólica</strong>: cuanto más cerca estás del 50%, menos MMR neto ganas por partida, así que las partidas necesarias se disparan. Al alejarte del 50%, la curva se aplana.</p>
+              <div class="chart-wrap">
+                <svg id="winrate-chart" class="winrate-chart" viewBox="0 0 520 280" role="img" aria-label="Gráfica: partidas necesarias según winrate">
+                  <defs>
+                    <linearGradient id="curveGrad" x1="0" x2="1" y1="0" y2="0">
+                      <stop offset="0%" stop-color="#c45a3a" />
+                      <stop offset="100%" stop-color="#e0c06a" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="520" height="280" rx="2" fill="#121314" />
+                  <g id="chart-grid"></g>
+                  <g id="chart-axes"></g>
+                  <path id="chart-curve" d="" fill="none" stroke="url(#curveGrad)" stroke-width="2.8" stroke-linecap="round" />
+                  <g id="chart-points"></g>
+                  <g id="chart-labels"></g>
+                </svg>
+              </div>
+              <p class="help-text help-example" id="chart-example"></p>
+            </div>
+          </div>
+
+          <label class="field">
+            <span class="label">Partidas por día <span class="label-optional">(opcional)</span></span>
+            <input id="games-per-day" type="number" min="1" max="50" step="1" inputmode="numeric" placeholder="Ej. 3" autocomplete="off" />
+            <span class="hint">Para estimar cuántos días te tomaría.</span>
+          </label>
+
+          <label class="field">
+            <span class="label">Tus tokens de cola de rol <span class="label-optional">(opcional)</span></span>
+            <input id="tokens" type="number" min="0" max="9999" step="1" inputmode="numeric" placeholder="Ej. 20" autocomplete="off" />
+            <span class="hint">Partidas que te quedan disponibles.</span>
+          </label>
+        </div>
+      </div>
+
+      <section class="result" id="result" aria-live="polite">
+        <p class="result-label" id="result-label">Te faltan</p>
+        <p class="result-value">
+          <span id="result-number">—</span>
+          <span class="result-unit" id="result-unit">MMR</span>
+        </p>
+        <p class="result-note" id="result-note">Escribe tu MMR para ver el cálculo.</p>
+
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-track">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progress-percent">0%</span>
+            <span id="progress-caption">del camino</span>
+          </div>
+        </div>
+
+        <div class="detail-block" id="winrate-result">
+          <p class="detail-title">Según tu winrate</p>
+          <p class="detail-main" id="winrate-main"></p>
+          <p class="detail-text" id="winrate-detail"></p>
+        </div>
+
+        <div class="detail-block" id="time-result">
+          <p class="detail-title">Tiempo estimado</p>
+          <p class="detail-main" id="time-main"></p>
+          <p class="detail-text" id="time-detail"></p>
+        </div>
+
+        <div class="detail-block" id="tokens-result">
+          <p class="detail-title">Con tus tokens</p>
+          <p class="detail-main" id="tokens-main"></p>
+          <p class="detail-text" id="tokens-detail"></p>
+        </div>
+      </section>
+
+      <p class="disclaimer">No afiliado con Valve o Dota 2. El cálculo asume ±25 MMR por partida (aprox.). Los rangos de medalla son de referencia y pueden variar. Imágenes de medallas: <a class="disclaimer-link" href="https://liquipedia.net/dota2/Matchmaking/Seasonal_Rankings" target="_blank" rel="noopener noreferrer">Liquipedia</a> (Valve). Todo se calcula en tu navegador.</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
