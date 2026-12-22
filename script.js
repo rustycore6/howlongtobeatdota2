@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const currentInput = document.getElementById('current');
   const targetInput = document.getElementById('target');
   const tokensInput = document.getElementById('tokens');
@@ -42,6 +42,7 @@
   const chartExample = document.getElementById('chart-example');
 
   const MMR_PER_GAME = 25;
+  const STORAGE_KEY_MMR = 'hltbdota2.currentMmr';
 
   // Rangos base (MMR) por medalla y estrella. Estrella 1-5.
   const RANK_BASE = {
@@ -84,6 +85,31 @@
     if (raw === '') return null;
     const n = Number(raw);
     return Number.isFinite(n) ? n : null;
+  }
+
+  function saveCurrentMmr() {
+    const raw = currentInput.value.trim();
+    if (raw === '') {
+      try { localStorage.removeItem(STORAGE_KEY_MMR); } catch (_) {}
+      return;
+    }
+    const n = Number(raw);
+    if (Number.isFinite(n) && n >= 0) {
+      try { localStorage.setItem(STORAGE_KEY_MMR, String(Math.round(n))); } catch (_) {}
+    }
+  }
+
+  function loadCurrentMmr() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_MMR);
+      if (raw === null || raw === '') return;
+      const n = Number(raw);
+      if (Number.isFinite(n) && n >= 0) {
+        currentInput.value = String(Math.round(n));
+      }
+    } catch (_) {
+      // localStorage puede no estar disponible; ignorar.
+    }
   }
 
   function formatNum(n) {
@@ -413,7 +439,7 @@
 
     // Sin winrate útil: mostrar el mínimo ganando todas.
     timeMain.classList.add('positive');
-    timeMain.innerHTML = '~<span class="hl">' + formatNum(daysAllWins) + '</span> ' + plural(daysAllWins, 'día', 'días') + ' <span style="color:#a8a39c;font-weight:600;">(ganando todas)</span>';
+    timeMain.innerHTML = '~<span class="hl">' + formatNum(daysAllWins) + '</span> ' + plural(daysAllWins, 'día', 'días') + ' <span style="color:#9aa8b3;font-weight:600;">(ganando todas)</span>';
     let detail = 'Jugando ' + perDay + ' ' + plural(perDay, 'partida', 'partidas') + ' por día y ganando todas, necesitarías <strong>' + minAllWins + ' ' + plural(minAllWins, 'partida', 'partidas') + '</strong> (~' + formatNum(daysAllWins) + ' ' + plural(daysAllWins, 'día', 'días') + ').';
     if (winrate !== null && winrate <= 50) {
       detail += ' Con un winrate de 50% o menos no hay subida neta, por eso se muestra el mínimo ganando todas.';
@@ -472,26 +498,26 @@
     for (let i = 0; i <= yTicks; i++) {
       const val = (yMax / yTicks) * i;
       const y = yForGames(val);
-      grid += '<line x1="' + margin.left + '" y1="' + y.toFixed(1) + '" x2="' + (w - margin.right) + '" y2="' + y.toFixed(1) + '" stroke="#2a2826" stroke-width="1" />';
+      grid += '<line x1="' + margin.left + '" y1="' + y.toFixed(1) + '" x2="' + (w - margin.right) + '" y2="' + y.toFixed(1) + '" stroke="#26323b" stroke-width="1" />';
       const label = val >= 1000 ? (val / 1000).toFixed(val % 1000 === 0 ? 0 : 1) + 'k' : String(Math.round(val));
-      grid += '<text x="' + (margin.left - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#9a958e" font-family="Radiance,Georgia,serif">' + label + '</text>';
+      grid += '<text x="' + (margin.left - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#9aa7b1" font-family="Radiance,Georgia,serif">' + label + '</text>';
     }
     chartGrid.innerHTML = grid;
 
     // Ejes y ticks X
     let axes = '';
-    axes += '<line x1="' + margin.left + '" y1="' + margin.top + '" x2="' + margin.left + '" y2="' + (h - margin.bottom) + '" stroke="#6a665f" stroke-width="1" />';
-    axes += '<line x1="' + margin.left + '" y1="' + (h - margin.bottom) + '" x2="' + (w - margin.right) + '" y2="' + (h - margin.bottom) + '" stroke="#6a665f" stroke-width="1" />';
+    axes += '<line x1="' + margin.left + '" y1="' + margin.top + '" x2="' + margin.left + '" y2="' + (h - margin.bottom) + '" stroke="#5d7182" stroke-width="1" />';
+    axes += '<line x1="' + margin.left + '" y1="' + (h - margin.bottom) + '" x2="' + (w - margin.right) + '" y2="' + (h - margin.bottom) + '" stroke="#5d7182" stroke-width="1" />';
     for (let wr = 51; wr <= 65; wr += 1) {
       const x = xForWr(wr);
       const major = wr % 2 === 1;
-      axes += '<line x1="' + x.toFixed(1) + '" y1="' + (h - margin.bottom) + '" x2="' + x.toFixed(1) + '" y2="' + (h - margin.bottom + (major ? 5 : 3)) + '" stroke="#7a766f" stroke-width="1" />';
+      axes += '<line x1="' + x.toFixed(1) + '" y1="' + (h - margin.bottom) + '" x2="' + x.toFixed(1) + '" y2="' + (h - margin.bottom + (major ? 5 : 3)) + '" stroke="#7d8d9a" stroke-width="1" />';
       if (major) {
-        axes += '<text x="' + x.toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="11" fill="#a8a39c" font-family="Radiance,Georgia,serif">' + wr + '%</text>';
+        axes += '<text x="' + x.toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="11" fill="#9aa7b1" font-family="Radiance,Georgia,serif">' + wr + '%</text>';
       }
     }
-    axes += '<text x="' + (margin.left + iw / 2) + '" y="' + (h - 2) + '" text-anchor="middle" font-size="11" fill="#9a958e" font-family="Radiance,Georgia,serif">Winrate</text>';
-    axes += '<text x="14" y="' + (margin.top + ih / 2) + '" text-anchor="middle" font-size="11" fill="#9a958e" font-family="Radiance,Georgia,serif" transform="rotate(-90 14 ' + (margin.top + ih / 2) + ')">Partidas</text>';
+    axes += '<text x="' + (margin.left + iw / 2) + '" y="' + (h - 2) + '" text-anchor="middle" font-size="11" fill="#9aa7b1" font-family="Radiance,Georgia,serif">Winrate</text>';
+    axes += '<text x="14" y="' + (margin.top + ih / 2) + '" text-anchor="middle" font-size="11" fill="#9aa7b1" font-family="Radiance,Georgia,serif" transform="rotate(-90 14 ' + (margin.top + ih / 2) + ')">Partidas</text>';
     chartAxes.innerHTML = axes;
 
     // Curva
@@ -511,8 +537,16 @@
     }
     chartCurve.setAttribute('d', d);
 
-    // Puntos de ejemplo (51, 52, 55, 60)
-    const exampleWrs = [51, 52, 55, 60];
+    // Puntos de ejemplo
+    const exampleWrs = [51, 52, 53, 54, 60];
+    // Posiciones manuales para que cada etiqueta quede cerca de su punto sin pisarse.
+    const labelPos = {
+      51: { anchor: 'start', dx: 4, dy: -10 },
+      52: { anchor: 'start', dx: 4, dy: -10 },
+      53: { anchor: 'start', dx: 4, dy: -10 },
+      54: { anchor: 'start', dx: 4, dy: -10 },
+      60: { anchor: 'end', dx: -10, dy: -12 }
+    };
     let pts = '';
     let lbls = '';
     exampleWrs.forEach((wr) => {
@@ -520,12 +554,15 @@
       if (!Number.isFinite(g) || g > yMax * 1.05) return;
       const x = xForWr(wr);
       const y = yForGames(g);
-      pts += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5" fill="#d8bc72" stroke="#8a6538" stroke-width="1" />';
-      const label = formatNum(Math.ceil(g));
-      const anchor = wr >= 60 ? 'end' : 'start';
-      const dx = wr >= 60 ? -8 : 8;
-      const dy = -10;
-      lbls += '<text x="' + (x + dx).toFixed(1) + '" y="' + (y + dy).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" fill="#e6dcc6" font-family="Radiance,Georgia,serif">' + wr + '%: ' + label + '</text>';
+      pts += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5" fill="#bfdcf3" stroke="#5f8db0" stroke-width="1" />';
+
+      const label = wr + '%: ' + formatNum(Math.ceil(g));
+      const pos = labelPos[wr] || { anchor: 'start', dx: 8, dy: -10 };
+      const lx = x + pos.dx;
+      const ly = y + pos.dy;
+      // Sombra sutil para legibilidad sobre la curva/grilla
+      lbls += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + pos.anchor + '" font-size="11" fill="#11161a" stroke="#11161a" stroke-width="3" paint-order="stroke" font-family="Radiance,Georgia,serif">' + label + '</text>';
+      lbls += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + pos.anchor + '" font-size="11" fill="#e2eef9" font-family="Radiance,Georgia,serif">' + label + '</text>';
     });
     chartPoints.innerHTML = pts;
     chartLabels.innerHTML = lbls;
@@ -648,11 +685,13 @@
         // toggle off
         clearSelection();
         currentInput.value = '';
+        saveCurrentMmr();
         render();
         return;
       }
       const star = rank === 8 ? 1 : (selectedRank === 8 ? 1 : selectedStar);
       setSelection(rank, star, { syncInput: true });
+      saveCurrentMmr();
       render();
     });
   });
@@ -663,6 +702,7 @@
       if (selectedRank === null || selectedRank === 8) return;
       const star = Number(btn.dataset.star);
       setSelection(selectedRank, star, { syncInput: true });
+      saveCurrentMmr();
       render();
     });
   });
@@ -670,6 +710,7 @@
   // Eventos: inputs
   currentInput.addEventListener('input', () => {
     syncSelectionFromCurrent();
+    saveCurrentMmr();
     render();
   });
   targetInput.addEventListener('input', render);
@@ -677,7 +718,7 @@
   winrateInput.addEventListener('input', render);
   gamesPerDayInput.addEventListener('input', render);
 
-  updateRankUI();
+  loadCurrentMmr();
+  syncSelectionFromCurrent();
   render();
-  renderWinrateChart();
 })();
