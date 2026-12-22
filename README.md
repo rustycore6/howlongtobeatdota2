@@ -13,7 +13,6 @@ Web mínima y estática para calcular cuánto MMR te falta para llegar a **Inmor
 
 Todo corre en el navegador. No hay backend ni se guardan datos. El cálculo asume ±25 MMR por partida (aproximación). Los rangos de medalla son de referencia (pueden variar con el tiempo/temporada). Imágenes de medallas desde [Liquipedia](https://liquipedia.net/dota2/Matchmaking/Seasonal_Rankings) (Valve), guardadas localmente en `medals/`.
 
-## Uso local
 
 Abre `index.html` en tu navegador. Eso es todo.
 
@@ -34,7 +33,7 @@ git push -u origin main
 3. En GitHub: **Settings → Pages → Build and deployment**.
 4. En "Source" elige **Deploy from a branch**, selecciona `main` y la carpeta `/ (root)`.
 5. Guarda. En unos minutos tu web quedará publicada en una URL tipo:
-   `https://TU_USUARIO.github.io/howlongtobeatdota2/`
+   `https://rustycore6.github.io/howlongtobeatdota2/`
 
 ## Nota
 
