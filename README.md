@@ -13,29 +13,5 @@ Web mínima y estática para calcular cuánto MMR te falta para llegar a **Inmor
 
 Todo corre en el navegador. No hay backend ni se guardan datos. El cálculo asume ±25 MMR por partida (aproximación). Los rangos de medalla son de referencia (pueden variar con el tiempo/temporada). Imágenes de medallas desde [Liquipedia](https://liquipedia.net/dota2/Matchmaking/Seasonal_Rankings) (Valve), guardadas localmente en `medals/`.
 
-## Uso local
 
-Abre `index.html` en tu navegador. Eso es todo.
-
-## Subirlo a GitHub y publicarlo (GitHub Pages)
-
-1. Crea un repositorio en GitHub (por ejemplo `camino-a-immortal`).
-2. En esta carpeta, inicializa git y sube los archivos:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: camino a immortal"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/camino-a-immortal.git
-git push -u origin main
-```
-
-3. En GitHub: **Settings → Pages → Build and deployment**.
-4. En "Source" elige **Deploy from a branch**, selecciona `main` y la carpeta `/ (root)`.
-5. Guarda. En unos minutos tu web quedará publicada en una URL tipo:
-   `https://TU_USUARIO.github.io/camino-a-immortal/`
-
-## Nota
-
-Los umbrales de Immortal no son fijos: dependen de la región y cambian con el tiempo. Por eso la app permite editar el umbral manualmente.
+   `https://rustycore6.github.io/howlongtobeatdota2/`
